@@ -1,0 +1,18 @@
+{
+  "windows": {
+    "versionName": "1.0.18",
+    "buildNumber": 149
+  },
+  "ios": {
+    "versionName": "0.7.13",
+    "buildNumber": 106
+  },
+  "appletv": {
+    "versionName": "0.2.2",
+    "buildNumber": 8
+  },
+  "harmonyos": {
+    "versionName": "0.2.3",
+    "buildNumber": 1000009
+  }
+}
