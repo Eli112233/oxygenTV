@@ -3,8 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/build-oxygentv-windows.yml']
-jobs:
+    paths: ['flutter/**', 'shared/**', 'scripts/**', 'assets-b64/**', '.github/workflows/build-oxygentv-windows.yml']jobs:
   build-windows:
     name: Build OxygenTV Windows (x64)
     runs-on: windows-latest
