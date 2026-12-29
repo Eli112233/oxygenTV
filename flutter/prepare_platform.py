@@ -4257,7 +4257,7 @@ def _patch_flutter_catpaw_host(host_cjs: Path) -> None:
         + "              await requestBackend(backend, 'PUT', '/website/api/credential/ali/token', { value: aliRaw }).catch(() => {});\n"
         + "              await requestBackend(backend, 'PUT', '/website/api/credential/ali/cookie', { value: aliRaw }).catch(() => {});\n"
     )
-    if ali_new not in src:
+    if ali_new not in src and 'PAN_ROUTES' not in src:
         if src.count(ali_old) != 1:
             raise RuntimeError(
                 f"Flutter CatPaw host.cjs ali credential anchor matched {src.count(ali_old)} time(s); expected 1"
@@ -4287,7 +4287,7 @@ def main() -> None:
     for name in ('module-interop.js', 'catvod.mjs', 'crypto-js.js', 'crypto.LICENSE'):
         shutil.copyfile(REPO_ROOT / 'shared/script-host/js-host' / name,
                         assets_dir / 'js-host' / name)
-    if LOGO_MARK.exists():
+    if LOGO_MARK.exists() and LOGO_MARK.resolve() != (assets_dir / 'logo_mark.png').resolve():
         shutil.copy2(LOGO_MARK, assets_dir / "logo_mark.png")
     for name in ("brand-horizontal-dark.png", "brand-horizontal-light.png"):
         shutil.copy2(REPO_ROOT / "docs" / "images" / name, assets_dir / name)
